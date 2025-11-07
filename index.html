@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axon Company - Desarrollo de Software e Innovación Tecnológica</title>
+    <meta name="description" content="En Axon Company creamos soluciones de software a medida, conectando la estrategia de tu negocio con tecnología de vanguardia para impulsar tu crecimiento.">
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Paleta de Colores y Variables (Basado en el Logo) --- */
+        :root {
+            --primary-bg: #0A192F; /* Azul Naval Oscuro */
+            --accent-gradient: linear-gradient(135deg, #FFC107, #FFA000); /* Naranja/Dorado */
+            --accent-color: #FFC107; /* Color sólido para hover y detalles */
+            --text-light: #E6F1FF; /* Texto principal, blanco azulado */
+            --text-secondary: #A8B2D1; /* Texto secundario, más apagado */
+            --card-bg: #112240; /* Fondo para tarjetas y elementos elevados */
+            --font-primary: 'Poppins', sans-serif;
+        }
+
+        /* --- Estilos Globales y Reset --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--primary-bg);
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+        
+        /* --- Animación de Scroll --- */
+        .reveal {
+            position: relative;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 1s ease;
+        }
+
+        .reveal.active {
+            transform: translateY(0px);
+            opacity: 1;
+        }
+
+        /* --- Componentes Reutilizables --- */
+        .section-title {
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 60px auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: var(--accent-gradient);
+            color: #000;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* --- Header y Navegación --- */
+        .header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            background-color: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            transition: top 0.3s ease;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo img {
+            height: 40px; /* Ajusta la altura de tu logo */
+        }
+        
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .nav-link:hover {
+            color: var(--accent-color);
+        }
+        
+        .hamburger { display: none; } /* Oculto en desktop */
+
+        /* --- Hero Section --- */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        .hero-content {
+            max-width: 750px;
+        }
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+
+        /* --- Clients Section --- */
+        #clients { padding: 40px 0; background-color: rgba(0,0,0,0.1); }
+        .clients-grid {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .clients-grid img {
+            height: 35px;
+            opacity: 0.6;
+            transition: opacity 0.3s;
+        }
+        .clients-grid img:hover {
+            opacity: 1;
+        }
+
+        /* --- Services Section --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-color);
+            transition: transform 0.3s;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        .service-card h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .service-card p { color: var(--text-secondary); }
+
+        /* --- Process Section --- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .process-step .step-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            line-height: 1;
+        }
+        .process-step h3 { margin: 10px 0; }
+        .process-step p { color: var(--text-secondary); }
+
+        /* --- CTA Section --- */
+        #cta {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 80px;
+            text-align: center;
+        }
+        #cta h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        #cta .btn { margin-top: 20px; }
+        
+        /* --- Footer --- */
+        .footer {
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid var(--card-bg);
+        }
+
+        /* --- Responsividad --- */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed; left: -100%; top: 80px;
+                flex-direction: column; background-color: var(--primary-bg);
+                width: 100%; height: 100vh; text-align: center;
+                transition: left 0.3s; gap: 30px; padding-top: 30px;
+            }
+            .nav-menu.active { left: 0; }
+            .hamburger {
+                display: block; cursor: pointer;
+            }
+            .hamburger .bar {
+                display: block; width: 25px; height: 3px;
+                margin: 5px auto; background-color: var(--text-light);
+                transition: all 0.3s ease-in-out;
+            }
+            .hamburger.active .bar:nth-child(2) { opacity: 0; }
+            .hamburger.active .bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+            .hamburger.active .bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+            
+            #cta { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="navbar container">
+            <a href="#hero" class="logo">
+                <!-- IMPORTANTE: Reemplaza 'logo-axon.svg' con la ruta a tu imagen de logo -->
+                <img src="ax.png" alt="Axon Company Logo">
+            </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#services" class="nav-link">Servicios</a></li>
+                <li class="nav-item"><a href="#process" class="nav-link">Proceso</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">Nosotros</a></li>
+                <li class="nav-item"><a href="#contact" class="nav-link btn">Contactar</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="container hero-content reveal">
+                <h1>Conectamos tu visión de negocio con tecnología de élite.</h1>
+                <p>Somos tu socio estratégico en desarrollo de software. Creamos aplicaciones web, móviles y soluciones en la nube robustas y escalables que generan resultados reales y medibles.</p>
+                <a href="#contact" class="btn">Inicia tu Proyecto</a>
+            </div>
+        </section>
+
+        <section id="clients">
+            <div class="container reveal">
+                <h3 style="text-align: center; color: var(--text-secondary); font-weight: 500; margin-bottom: 30px;">Empresas que confían en nuestra tecnología</h3>
+                <div class="clients-grid">
+                    <!-- Reemplaza estos con los logos de tus clientes -->
+                    <img src="https://via.placeholder.com/150x35/FFFFFF/0A192F?text=Cliente+1" alt="Logo Cliente 1">
+                    <img src="https://via.placeholder.com/150x35/FFFFFF/0A192F?text=Cliente+2" alt="Logo Cliente 2">
+                    <img src="https://via.placeholder.com/150x35/FFFFFF/0A192F?text=Cliente+3" alt="Logo Cliente 3">
+                    <img src="https://via.placeholder.com/150x35/FFFFFF/0A192F?text=Cliente+4" alt="Logo Cliente 4">
+                    <img src="https://via.placeholder.com/150x35/FFFFFF/0A192F?text=Cliente+5" alt="Logo Cliente 5">
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title reveal">Soluciones a la Medida de tu Negocio</h2>
+                <p class="section-subtitle reveal">No creemos en soluciones genéricas. Analizamos tus desafíos para construir la herramienta tecnológica perfecta que necesitas.</p>
+                <div class="grid-3">
+                    <div class="service-card reveal">
+                        <h3>Desarrollo Web Avanzado</h3>
+                        <p>Desde plataformas SaaS y APIs robustas hasta e-commerce de alto rendimiento. Construimos aplicaciones web rápidas, seguras y con una experiencia de usuario excepcional.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <h3>Aplicaciones Móviles Nativas</h3>
+                        <p>Creamos aplicaciones para iOS y Android que tus usuarios amarán. Enfocados en el rendimiento, la usabilidad y un diseño que refleje la calidad de tu marca.</p>
+                    </div>
+                    <div class="service-card reveal">
+                        <h3>Arquitectura Cloud y DevOps</h3>
+                        <p>Diseñamos, implementamos y gestionamos infraestructuras en la nube (AWS, Google Cloud) para garantizar que tu software sea escalable, seguro y siempre disponible.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="process">
+            <div class="container">
+                <h2 class="section-title reveal">Nuestro Proceso: Simple y Transparente</h2>
+                <p class="section-subtitle reveal">Creemos en la colaboración y la comunicación. Este es nuestro camino para garantizar el éxito de tu proyecto.</p>
+                <div class="process-grid">
+                    <div class="process-step reveal">
+                        <div class="step-number">01</div>
+                        <h3>Descubrimiento y Estrategia</h3>
+                        <p>Entendemos tus objetivos, tu mercado y tus usuarios para definir juntos la mejor solución tecnológica.</p>
+                    </div>
+                    <div class="process-step reveal">
+                        <div class="step-number">02</div>
+                        <h3>Diseño UX/UI y Prototipado</h3>
+                        <p>Creamos interfaces intuitivas y atractivas, validando cada paso contigo a través de prototipos interactivos.</p>
+                    </div>
+                    <div class="process-step reveal">
+                        <div class="step-number">03</div>
+                        <h3>Desarrollo Ágil</h3>
+                        <p>Construimos tu software en ciclos cortos (sprints), permitiéndote ver avances constantes y adaptar el proyecto.</p>
+                    </div>
+                    <div class="process-step reveal">
+                        <div class="step-number">04</div>
+                        <h3>Despliegue y Crecimiento</h3>
+                        <p>Lanzamos tu producto al mercado y te acompañamos con soporte y estrategias de mejora continua.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="cta-section" class="container">
+             <div id="cta" class="reveal">
+                <h2>¿Tienes una idea? Construyámosla juntos.</h2>
+                <p style="color:var(--text-secondary); max-width:500px; margin: 0 auto;">Estamos listos para transformar tu visión en una realidad digital. Hablemos de cómo podemos ayudarte.</p>
+                <a href="#contact" class="btn">Agenda una reunión</a>
+             </div>
+        </section>
+        
+        <!-- Aquí irían las secciones de "Sobre Nosotros", "Contacto", etc. -->
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Axon Company. Conectando ideas, construyendo futuro.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Menú Hamburguesa para Móviles ---
+        const hamburger = document.querySelector(".hamburger");
+        const navMenu = document.querySelector(".nav-menu");
+        hamburger.addEventListener("click", () => {
+            hamburger.classList.toggle("active");
+            navMenu.classList.toggle("active");
+        });
+        document.querySelectorAll(".nav-link").forEach(n => n.addEventListener("click", () => {
+            hamburger.classList.remove("active");
+            navMenu.classList.remove("active");
+        }));
+
+        // --- Animación de Revelado al Hacer Scroll ---
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150; // Distancia para que el elemento se muestre
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                } else {
+                    reveals[i].classList.remove("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Para mostrar los elementos que ya están en pantalla al cargar
+    </script>
+</body>
+</html>
